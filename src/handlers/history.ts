@@ -1,5 +1,5 @@
 import type { AppBot, BotContext } from '@/types/bot'
-import { callbackData } from '@/keyboards'
+import { callbackData, historyNavigation } from '@/keyboards'
 import type { MiddlewareFn } from 'grammy'
 import type { PointsService } from '@/services'
 
@@ -20,7 +20,11 @@ export const history = (
     if (!page) return ctx.reply(ctx.t('page_number_not_found'))
 
     const offset = Number(page) * LIMIT_HISTORY_ITEMS
-    const { items: operations } = await pointsService.getTransactionHistory(currentUser.id, LIMIT_HISTORY_ITEMS, offset)
+    const { items: operations, meta } = await pointsService.getTransactionHistory(
+      currentUser.id,
+      LIMIT_HISTORY_ITEMS,
+      offset,
+    )
 
     if (!operations.length) return ctx.reply(ctx.t('operations_not_found'))
 
@@ -30,6 +34,8 @@ export const history = (
       activityTitle: operation.activityTitle ?? '',
     }))
 
-    await ctx.reply(lines.join('\n'))
+    await ctx.reply(lines.join('\n'), {
+      reply_markup: historyNavigation(ctx, Number(page), meta.hasMore),
+    })
   })
 }
