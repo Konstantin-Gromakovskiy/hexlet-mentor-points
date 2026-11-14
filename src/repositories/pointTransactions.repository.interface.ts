@@ -30,5 +30,6 @@ export interface PointTransactionsRepositoryInterface {
   createTransaction(transactionData: NewReserveTransaction): Promise<never>
 
   getBalance(userId: number): Promise<Balance>
-  getTransactionsByUserId(userId: number, limit: number, offset: number): Promise<HistoryItem[]>
+  getTransactionsByUserId(userId: number, limit: number, offset: number):
+  Promise<{ items: HistoryItem[], meta: { hasMore: boolean } }>
 }

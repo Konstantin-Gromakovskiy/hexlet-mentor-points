@@ -12,6 +12,7 @@ export const history = (
 ) => {
   bot.callbackQuery(callbackData.user.historyPattern, ...middleware, async (ctx) => {
     await ctx.answerCallbackQuery({ text: ctx.t('answer-is-accepted') })
+    await ctx.deleteMessage()
 
     const { currentUser } = ctx
 
@@ -19,7 +20,7 @@ export const history = (
     if (!page) return ctx.reply(ctx.t('page_number_not_found'))
 
     const offset = Number(page) * LIMIT_HISTORY_ITEMS
-    const operations = await pointsService.getTransactionHistory(currentUser.id, LIMIT_HISTORY_ITEMS, offset)
+    const { items: operations } = await pointsService.getTransactionHistory(currentUser.id, LIMIT_HISTORY_ITEMS, offset)
 
     if (!operations.length) return ctx.reply(ctx.t('operations_not_found'))
 

@@ -53,6 +53,6 @@ export type HistoryItem = {
   id: number
   type: 'award'
   amount: number
-  activityTitle: string
+  activityTitle: string | null
   createdAt: Date
 }

@@ -95,25 +95,28 @@ export class PointTransactionsRepository implements PointTransactionsRepositoryI
   }
 
   async getTransactionsByUserId(userId: User['id'], limit: number, offset: number) {
-    const items = await this.db.select().from(pointTransactionsTable)
+    const items = await this.db.select({
+      id: pointTransactionsTable.id,
+      type: pointTransactionsTable.type,
+      amount: pointTransactionsTable.amount,
+      activityTitle: activitiesTable.title,
+      createdAt: pointTransactionsTable.createdAt,
+    })
+      .from(pointTransactionsTable)
       .where(and(eq(pointTransactionsTable.userId, userId), eq(pointTransactionsTable.type, 'award')))
-      .limit(limit).offset(offset).orderBy(desc(pointTransactionsTable.createdAt), desc(pointTransactionsTable.id))
+      .limit(limit + 1).offset(offset).orderBy(desc(pointTransactionsTable.createdAt), desc(pointTransactionsTable.id))
       .innerJoin(activitiesTable, eq(pointTransactionsTable.activityId, activitiesTable.id))
 
-    const transactions: HistoryItem[] = items.map(({ activities, point_transactions }) => {
+    const hasMore = items.length > limit
+
+    const transactions: HistoryItem[] = items.slice(0, limit).map((item) => {
       // TODO: добавить поддержку release, spend, correction в истории, когда опишутся эти типы транзакций
-      if (point_transactions.type !== 'award') {
-        throw new Error(`Transaction type ${point_transactions.type} is not supported in history`)
+      if (item.type !== 'award') {
+        throw new Error(`Transaction type ${item.type} is not supported in history`)
       }
 
-      return {
-        id: point_transactions.id,
-        type: point_transactions.type,
-        amount: point_transactions.amount,
-        activityTitle: activities.title,
-        createdAt: point_transactions.createdAt,
-      }
+      return { ...item, type: item.type }
     })
-    return transactions
+    return { items: transactions, meta: { hasMore } }
   }
 }
