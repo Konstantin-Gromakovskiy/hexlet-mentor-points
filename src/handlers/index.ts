@@ -14,7 +14,6 @@ export const handlers = (
   registrationService: RegistrationService,
   awardPointsService: AwardPointsService,
   pointsService: PointsService,
-  // requireRegisteredUser: MiddlewareFn<BotContext>,
   requireTutor: MiddlewareFn<BotContext>,
   requireWorkChatMemberMiddleware: MiddlewareFn<BotContext>,
   // requireAdmin: MiddlewareFn<BotContext>,
@@ -22,5 +21,5 @@ export const handlers = (
   registration(bot, registrationService, requireWorkChatMemberMiddleware)
   awardPoints(bot, awardPointsService, requireTutor)
   checkBalance(bot, pointsService, requireTutor)
-  history(bot, requireTutor)
+  history(bot, pointsService, requireTutor)
 }

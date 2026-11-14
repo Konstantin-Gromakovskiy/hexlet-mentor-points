@@ -7,7 +7,7 @@ import { RegistrationService, AwardPointsService, PointsService } from '@/servic
 import { db } from '@/db'
 import { PostgresUserRepository } from '@/repositories/user.repository.drizzle'
 import { ActivityRepository } from '@/repositories/activity.repository'
-import { requireWorkChatMember, requireRegisteredUser, requireRole } from '@/middleware'
+import { requireWorkChatMember, requireRole } from '@/middleware'
 import { PointTransactionsRepository } from '@/repositories/pointTransactions.repository'
 
 export const createBot = () => {
@@ -29,7 +29,6 @@ export const createBot = () => {
   const pointsService = new PointsService(transactionsRepository)
 
   // middlewares
-  const requireRegisteredUserMiddleware = requireRegisteredUser(userRepository)
   const requireTutorMiddleware = requireRole(userRepository, 'tutor')
   const requireWorkChatMemberMiddleware = requireWorkChatMember
   // const requireAdminMiddleware = requireRole(userRepository, 'admin')
@@ -39,7 +38,6 @@ export const createBot = () => {
     registrationService,
     awardPointsService,
     pointsService,
-    requireRegisteredUserMiddleware,
     requireTutorMiddleware,
     // requireAdminMiddleware,
     requireWorkChatMemberMiddleware,

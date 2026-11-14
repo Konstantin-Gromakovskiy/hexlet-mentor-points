@@ -7,7 +7,8 @@ export const callbackData = {
     awardPoints: 'user:select-action:award-points',
     spendPoints: 'user:select-action:spendPoints',
     checkBalance: 'user:select-action:checkBalance',
-    history: 'user:select-action:history',
+    history: (page: number) => `user:select-action:history:${page}`,
+    historyPattern: /^user:select-action:history:(?<page>\d+)$/,
 
   },
   activity: {

@@ -25,6 +25,9 @@ balance-info =
   Зарезервировано: { $reserved }
   Доступно: { $available }
 
+operations_not_found = Операции не найдены
+
+
 award-point-success = { $amount ->
   [one] Вам начислен { $amount } балл за "{ $activityTitle }"
     Общий баланс: { $total }
@@ -54,12 +57,19 @@ award-points-already-exists = { $amount ->
     Доступно: { $available }
 }
 
+history-item = { $date } · { $amount ->
+    [one] +{ $amount } балл
+    [few] +{ $amount } балла
+   *[many] +{ $amount } баллов
+  }· «{ $activityTitle }»
 
 #failures
 access-denied = Доступ отклонен
 activity_archived = Активность архивирована
 activity_not_found = Активность не найдена
 invalid_award_request = Эта кнопка больше не действительна. Откройте меню начисления заново
+page_number_not_found = Номер страницы не найден
+operations_not_found = Операций пока нет
 
 
 # other
