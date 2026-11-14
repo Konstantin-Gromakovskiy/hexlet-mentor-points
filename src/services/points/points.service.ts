@@ -8,4 +8,8 @@ export class PointsService {
   async getBalance(userId: number) {
     return this.pointTransactionsRepository.getBalance(userId)
   }
+
+  async getTransactionHistory(userId: number, limit: number, offset: number) {
+    return this.pointTransactionsRepository.getTransactionsByUserId(userId, limit, offset)
+  }
 }
