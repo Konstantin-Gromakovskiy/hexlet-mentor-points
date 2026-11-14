@@ -2,9 +2,10 @@ import type {
   CreateTransactionResult, PointTransactionsRepositoryInterface,
 } from './pointTransactions.repository.interface'
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
-import type { NewTransaction, NewReserveTransaction, NewAwardTransaction } from '@/domains'
+import type { NewTransaction, NewReserveTransaction, NewAwardTransaction, User } from '@/domains'
 import { activitiesTable, pointTransactionsTable } from '@/db'
-import { sql, eq } from 'drizzle-orm'
+import { sql, eq, desc } from 'drizzle-orm'
+import type { HistoryItem } from '@/domains'
 
 const mapPointTransaction = (row: typeof pointTransactionsTable.$inferSelect) => {
   if (row.type === 'award') {
@@ -91,5 +92,31 @@ export class PointTransactionsRepository implements PointTransactionsRepositoryI
       .from(pointTransactionsTable)
       .where(eq(pointTransactionsTable.idempotencyKey, idempotencyKey))
     return transaction
+  }
+
+  async getTransactionsByUserId(userId: User['id'], limit: number, offset: number) {
+    const items = await this.db.select().from(pointTransactionsTable)
+      .where(eq(pointTransactionsTable.userId, userId))
+      .limit(limit).offset(offset).orderBy(desc(pointTransactionsTable.createdAt))
+      .leftJoin(activitiesTable, eq(pointTransactionsTable.activityId, activitiesTable.id))
+
+    const transactions: HistoryItem[] = items.map(({ activities, point_transactions }) => {
+      // TODO: добавить поддержку release, spend, correction в истории, когда опишутся эти типы транзакций
+      if (point_transactions.type === 'release'
+        || point_transactions.type === 'spend'
+        || point_transactions.type === 'correction'
+      ) throw new Error(`Transaction type ${point_transactions.type} is not supported in history`)
+
+      return {
+        id: point_transactions.id,
+        type: point_transactions.type,
+        amount: point_transactions.amount,
+        reservedAmount: point_transactions.reservedAmount,
+        activityTitle: activities?.title ?? null,
+        rewardRequestId: point_transactions.rewardRequestId,
+        createdAt: point_transactions.createdAt,
+      }
+    })
+    return transactions
   }
 }

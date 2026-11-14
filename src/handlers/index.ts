@@ -14,7 +14,7 @@ export const handlers = (
   registrationService: RegistrationService,
   awardPointsService: AwardPointsService,
   pointsService: PointsService,
-  requireRegisteredUser: MiddlewareFn<BotContext>,
+  // requireRegisteredUser: MiddlewareFn<BotContext>,
   requireTutor: MiddlewareFn<BotContext>,
   requireWorkChatMemberMiddleware: MiddlewareFn<BotContext>,
   // requireAdmin: MiddlewareFn<BotContext>,

@@ -1,6 +1,6 @@
 import type {
   Activity,
-  AwardTransaction, Balance, NewAwardTransaction, NewReserveTransaction,
+  AwardTransaction, Balance, HistoryItem, NewAwardTransaction, NewReserveTransaction,
 } from '@/domains'
 
 export const transactionFailureReasons = [
@@ -30,4 +30,5 @@ export interface PointTransactionsRepositoryInterface {
   createTransaction(transactionData: NewReserveTransaction): Promise<never>
 
   getBalance(userId: number): Promise<Balance>
+  getTransactionsByUserId(userId: number, limit: number, offset: number): Promise<HistoryItem[]>
 }

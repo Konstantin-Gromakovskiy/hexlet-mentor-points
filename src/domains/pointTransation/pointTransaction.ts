@@ -47,3 +47,14 @@ export type Balance = {
 }
 
 export type NewTransaction = NewTransactionByType[TransactionType]
+
+// проекция операции для истории тьютора
+export type HistoryItem = {
+  id: number
+  type: TransactionType
+  amount: number
+  reservedAmount: number
+  activityTitle: string | null
+  rewardRequestId: number | null
+  createdAt: Date
+}
