@@ -1,7 +1,8 @@
+import type { UserRole } from '@/domains'
+
 export const callbackData = {
   user: {
-    roleTutor: 'user:select-role:tutor',
-    roleAdmin: 'user:select-role:admin',
+    role: (role: UserRole) => `user:select-role:${role}`,
     rolePattern: /^user:select-role:(tutor|admin)$/,
     awardPoints: 'user:select-action:award-points',
     spendPoints: 'user:select-action:spendPoints',
@@ -10,7 +11,8 @@ export const callbackData = {
 
   },
   activity: {
-    selectActivity: 'activity:select-activity:',
+    selectActivity: (activityId: number, idempotencyKey: string) =>
+      `activity:select-activity:${activityId}:${idempotencyKey}`,
     selectActivityPattern: /^(?<handlerName>activity:select-activity):(?<activityId>\d+):(?<idempotencyKey>.+$)/,
   },
 } as const

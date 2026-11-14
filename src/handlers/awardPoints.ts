@@ -12,12 +12,11 @@ export const awardPoints = (
     await ctx.answerCallbackQuery({ text: ctx.t('answer-is-accepted') })
 
     const activities = await awardPointsService.getActiveActivities()
-    const buttonsData = activities.map(activity => [`${activity.title} (${activity.points}xp)`, activity.id])
-    const buttonRow = buttonsData
-      .map(([label, id]) => {
-        const idempotencyKey = crypto.randomUUID()
-        return [InlineKeyboard.text(String(label), `${callbackData.activity.selectActivity}${id}:${idempotencyKey}`)]
-      })
+    const buttonRow = activities.map((activity) => {
+      const idempotencyKey = crypto.randomUUID()
+      const label = `${activity.title} (${activity.points}xp)`
+      return [InlineKeyboard.text(label, callbackData.activity.selectActivity(activity.id, idempotencyKey))]
+    })
 
     await ctx.reply(ctx.t('choose-activity'), { reply_markup: InlineKeyboard.from(buttonRow) })
   })
