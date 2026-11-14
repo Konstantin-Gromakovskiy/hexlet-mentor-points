@@ -6,6 +6,7 @@ export const callbackData = {
     awardPoints: 'user:select-action:award-points',
     spendPoints: 'user:select-action:spendPoints',
     checkBalance: 'user:select-action:checkBalance',
+    history: 'user:select-action:history',
 
   },
   activity: {

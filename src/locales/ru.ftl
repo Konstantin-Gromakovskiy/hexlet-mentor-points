@@ -14,6 +14,7 @@ choose-actions = Выберите действие
 award-points = Начислить баллы
 spend-points = Потратить баллы
 check-balance = Посмотреть баланс
+history = История операций
 
 # activities
 choose-activity = Выберите активность
