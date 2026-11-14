@@ -19,6 +19,11 @@ check-balance = Посмотреть баланс
 choose-activity = Выберите активность
 
 # transactions
+balance-info =
+  Общий баланс: { $total }
+  Зарезервировано: { $reserved }
+  Доступно: { $available }
+
 award-point-success = { $amount ->
   [one] Вам начислен { $amount } балл за "{ $activityTitle }"
     Общий баланс: { $total }

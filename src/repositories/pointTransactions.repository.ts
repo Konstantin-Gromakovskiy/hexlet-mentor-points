@@ -75,11 +75,11 @@ export class PointTransactionsRepository implements PointTransactionsRepositoryI
 
   async getBalance(userId: number) {
     const [balance] = await this.db.select({
-      total: sql<number>`coalesce(sum(${pointTransactionsTable.amount}), 0)`,
-      reserved: sql<number>`coalesce(sum(${pointTransactionsTable.reservedAmount}), 0)`,
+      total: sql<number>`coalesce(sum(${pointTransactionsTable.amount}), 0)`.mapWith(Number),
+      reserved: sql<number>`coalesce(sum(${pointTransactionsTable.reservedAmount}), 0)`.mapWith(Number),
       available: sql<number>`coalesce(
         sum(${pointTransactionsTable.amount}) - sum(${pointTransactionsTable.reservedAmount}), 0
-      )`,
+      )`.mapWith(Number),
     }).from(pointTransactionsTable).where(eq(pointTransactionsTable.userId, userId))
 
     if (!balance) throw new Error('Failed to get balance')

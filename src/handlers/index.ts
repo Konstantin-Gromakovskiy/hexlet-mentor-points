@@ -6,11 +6,13 @@ import { awardPoints } from '@/handlers/awardPoints'
 import { checkBalance } from '@/handlers/checkBalance'
 import type { MiddlewareFn } from 'grammy'
 import type { BotContext } from '@/types/bot'
+import type { PointsService } from '@/services'
 
 export const handlers = (
   bot: AppBot,
   registrationService: RegistrationService,
   awardPointsService: AwardPointsService,
+  pointsService: PointsService,
   requireRegisteredUser: MiddlewareFn<BotContext>,
   requireTutor: MiddlewareFn<BotContext>,
   requireWorkChatMemberMiddleware: MiddlewareFn<BotContext>,
@@ -18,5 +20,5 @@ export const handlers = (
 ) => {
   registration(bot, registrationService, requireWorkChatMemberMiddleware)
   awardPoints(bot, awardPointsService, requireTutor)
-  checkBalance(bot, requireRegisteredUser)
+  checkBalance(bot, pointsService, requireTutor)
 }

@@ -3,10 +3,9 @@ import { handlers } from '@/handlers'
 import { Bot } from 'grammy'
 import { I18n } from '@grammyjs/i18n'
 import type { BotContext } from '@/types/bot'
-import { RegistrationService } from '@/services'
+import { RegistrationService, AwardPointsService, PointsService } from '@/services'
 import { db } from '@/db'
 import { PostgresUserRepository } from '@/repositories/user.repository.drizzle'
-import { AwardPointsService } from '@/services/awardPoints/awardPoints.service'
 import { ActivityRepository } from '@/repositories/activity.repository'
 import { requireWorkChatMember, requireRegisteredUser, requireRole } from '@/middleware'
 import { PointTransactionsRepository } from '@/repositories/pointTransactions.repository'
@@ -27,6 +26,7 @@ export const createBot = () => {
 
   const activityRepository = new ActivityRepository(db)
   const awardPointsService = new AwardPointsService(transactionsRepository, activityRepository)
+  const pointsService = new PointsService(transactionsRepository)
 
   // middlewares
   const requireRegisteredUserMiddleware = requireRegisteredUser(userRepository)
@@ -38,6 +38,7 @@ export const createBot = () => {
     bot,
     registrationService,
     awardPointsService,
+    pointsService,
     requireRegisteredUserMiddleware,
     requireTutorMiddleware,
     // requireAdminMiddleware,
