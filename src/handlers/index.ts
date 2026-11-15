@@ -1,25 +1,26 @@
 import { registration } from '@/handlers/registration'
 import type { AppBot } from '@/types/bot'
 import type { RegistrationService } from '@/services/registration/registration.service'
-import { AwardPointsService } from '@/services/awardPoints/awardPoints.service'
 import { awardPoints } from '@/handlers/awardPoints'
 import { checkBalance } from '@/handlers/checkBalance'
 import { history } from '@/handlers/history'
+import { spendPoints } from './spendPoints'
 import type { MiddlewareFn } from 'grammy'
 import type { BotContext } from '@/types/bot'
-import type { PointsService } from '@/services'
+import type { ActivityService, PointsService } from '@/services'
 
 export const handlers = (
   bot: AppBot,
   registrationService: RegistrationService,
-  awardPointsService: AwardPointsService,
+  activityService: ActivityService,
   pointsService: PointsService,
   requireTutor: MiddlewareFn<BotContext>,
   requireWorkChatMemberMiddleware: MiddlewareFn<BotContext>,
   // requireAdmin: MiddlewareFn<BotContext>,
 ) => {
   registration(bot, registrationService, requireWorkChatMemberMiddleware)
-  awardPoints(bot, awardPointsService, requireTutor)
+  awardPoints(bot, activityService, pointsService, requireTutor)
   checkBalance(bot, pointsService, requireTutor)
   history(bot, pointsService, requireTutor)
+  spendPoints(bot)
 }
