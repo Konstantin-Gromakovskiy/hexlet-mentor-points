@@ -17,4 +17,9 @@ export const callbackData = {
       `activity:select-activity:${activityId}:${idempotencyKey}`,
     selectActivityPattern: /^(?<handlerName>activity:select-activity):(?<activityId>\d+):(?<idempotencyKey>.+$)/,
   },
+  reward: {
+    selectReward: (activityId: number, idempotencyKey: string) =>
+      `reward:select-reward:${activityId}:${idempotencyKey}`,
+    selectRewardPattern: /^(?<handlerName>reward:select-reward):(?<activityId>\d+):(?<idempotencyKey>.+$)/,
+  },
 } as const

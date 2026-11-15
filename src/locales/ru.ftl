@@ -22,6 +22,9 @@ history-next = Вперёд →
 # activities
 choose-activity = Выберите активность
 
+# rewards
+choose-reward = Выберите награду
+
 # transactions
 balance-info =
   Общий баланс: { $total }
