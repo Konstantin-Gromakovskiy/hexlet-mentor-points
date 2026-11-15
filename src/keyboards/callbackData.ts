@@ -9,6 +9,7 @@ export const callbackData = {
     checkBalance: 'user:select-action:checkBalance',
     history: (page: number) => `user:select-action:history:${page}`,
     historyPattern: /^user:select-action:history:(?<page>\d+)$/,
+    historyClose: 'user:history:close',
 
   },
   activity: {

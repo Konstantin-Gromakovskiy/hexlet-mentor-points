@@ -16,6 +16,7 @@ spend-points = Потратить баллы
 check-balance = Посмотреть баланс
 history = История операций
 history-prev = ← Назад
+history-close = Закрыть
 history-next = Вперёд →
 
 # activities

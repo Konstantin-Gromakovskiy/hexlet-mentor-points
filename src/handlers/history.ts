@@ -10,6 +10,11 @@ export const history = (
   pointsService: PointsService,
   ...middleware: MiddlewareFn<BotContext>[]
 ) => {
+  bot.callbackQuery(callbackData.user.historyClose, ...middleware, async (ctx) => {
+    await ctx.answerCallbackQuery()
+    await ctx.deleteMessage()
+  })
+
   bot.callbackQuery(callbackData.user.historyPattern, ...middleware, async (ctx) => {
     await ctx.answerCallbackQuery({ text: ctx.t('answer-is-accepted') })
     await ctx.deleteMessage()

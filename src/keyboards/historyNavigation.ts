@@ -6,6 +6,7 @@ export const historyNavigation = (ctx: BotContext, page: number, hasMore: boolea
   const keyboard = new InlineKeyboard()
 
   if (page > 0) keyboard.text(ctx.t('history-prev'), callbackData.user.history(page - 1))
+  keyboard.text(ctx.t('history-close'), callbackData.user.historyClose)
   if (hasMore) keyboard.text(ctx.t('history-next'), callbackData.user.history(page + 1))
 
   return keyboard
