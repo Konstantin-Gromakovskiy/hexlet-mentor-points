@@ -1,0 +1,16 @@
+{
+  "action": "created",
+  "issue": {
+    "number": 42,
+    "title": "Добавить возможность удаления награды",
+    "body": "Наставник должен иметь возможность удалить награду"
+  },
+  "comment": {
+    "id": 123,
+    "body": "/oc explain this issue",
+    "author_association": "OWNER",
+    "user": {
+      "login": "Konstantin-Gromakovskiy"
+    }
+  }
+}
