@@ -10,10 +10,12 @@
     "*.{js,jsx,ts,tsx}": "eslint"
   },
   "scripts": {
+    "check": "npm run lint && npm run typecheck && npm test && npm run lint:workflows",
     "test": "bun test",
     "start": "bun src/index.ts",
     "dev": "bun --watch src/index.ts",
     "lint": "eslint . --ext .js,.ts",
+    "lint:workflows": "mise exec -- jactionlint",
     "lint:staged": "npx lint-staged",
     "lint:fix": "eslint . --ext .js,.ts --fix",
     "typecheck": "tsc --noEmit",
