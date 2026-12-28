@@ -22,6 +22,11 @@
       "effect": "allow"
     },
     {
+      "action": "read",
+      "resource": "README.md",
+      "effect": "allow"
+    },
+    {
       "action": "glob",
       "resource": "*",
       "effect": "allow"

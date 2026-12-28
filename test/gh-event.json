@@ -10,7 +10,8 @@
     "body": "/oc explain this issue",
     "author_association": "OWNER",
     "user": {
-      "login": "Konstantin-Gromakovskiy"
+      "login": "Konstantin-Gromakovskiy",
+      "type": "User"
     }
   }
 }
