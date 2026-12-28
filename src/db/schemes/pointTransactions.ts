@@ -2,8 +2,10 @@ import { integer, pgTable, pgEnum, varchar, timestamp } from 'drizzle-orm/pg-cor
 import { activitiesTable } from './activities'
 import { usersTable } from './users'
 
-export const pointTransactionTypeEnum = pgEnum('point_transaction_type',
-  ['award', 'reserve', 'release', 'spend', 'correction'])
+export const pointTransactionTypeEnum = pgEnum(
+  'point_transaction_type',
+  ['award', 'reserve', 'release', 'spend', 'correction'],
+)
 
 export const pointTransactionsTable = pgTable('point_transactions', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),

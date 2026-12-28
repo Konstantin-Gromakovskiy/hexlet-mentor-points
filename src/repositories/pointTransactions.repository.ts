@@ -104,7 +104,9 @@ export class PointTransactionsRepository implements PointTransactionsRepositoryI
     })
       .from(pointTransactionsTable)
       .where(and(eq(pointTransactionsTable.userId, userId), eq(pointTransactionsTable.type, 'award')))
-      .limit(limit + 1).offset(offset).orderBy(desc(pointTransactionsTable.createdAt), desc(pointTransactionsTable.id))
+      .limit(limit + 1)
+      .offset(offset)
+      .orderBy(desc(pointTransactionsTable.createdAt), desc(pointTransactionsTable.id))
       .innerJoin(activitiesTable, eq(pointTransactionsTable.activityId, activitiesTable.id))
 
     const hasMore = items.length > limit

@@ -15,7 +15,8 @@ export class PostgresUserRepository implements UserRepository {
   async createUser(user: NewUser): Promise<User | undefined> {
     const [createdUser] = await this.db.insert(usersTable).values(user).onConflictDoNothing({
       target: usersTable.telegramId,
-    }).returning()
+    })
+      .returning()
 
     return createdUser
   }
